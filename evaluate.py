@@ -1,5 +1,4 @@
 """Evaluate a trained checkpoint on the validation split, save metrics + qualitative overlays + training curves.
-
 python evaluate.py --ckpt runs/exp1/best.pt
 """
 
@@ -7,9 +6,7 @@ import argparse
 import json
 import os
 from types import SimpleNamespace
-
 import matplotlib
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
