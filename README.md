@@ -4,7 +4,7 @@ A hybrid **Graph Neural Network + Proximal Policy Optimisation (PPO)** framework
 
 ---
 
-## 🏆 Results (CVC-ClinicDB · 612 colonoscopy images)
+## Results (CVC-ClinicDB · 612 colonoscopy images)
 
 | Run | Iters | Val Dice | Val IoU | Oracle Dice |
 |-----|------:|--------:|--------:|------------:|
