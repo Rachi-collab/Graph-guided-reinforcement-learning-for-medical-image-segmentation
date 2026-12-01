@@ -124,7 +124,8 @@ def load_model(ckpt: str):
         hidden = args.get("hidden", 64) if isinstance(args, dict) else getattr(args, "hidden", 64)
         layers = args.get("layers", 3) if isinstance(args, dict) else getattr(args, "layers", 3)
         model = GraphActorCritic(IN_DIM, hidden=hidden, layers=layers)
-        model.load_state_dict(cp["model"])
+        sd = {k.replace("layers.", "gnn_layers.", 1) if k.startswith("layers.") else k: v for k, v in cp["model"].items()}
+        model.load_state_dict(sd)
         model.eval()
         return model, None
     except Exception as exc:
