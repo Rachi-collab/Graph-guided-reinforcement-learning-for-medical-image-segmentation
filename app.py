@@ -64,7 +64,7 @@ st.markdown("""
 # ---------------------------------------------------------------------------
 # Header
 # ---------------------------------------------------------------------------
-st.markdown('<p class="main-title">🔬 Graph-Guided Reinforcement Learning for Medical Image Segmentation</p>', unsafe_allow_html=True)
+st.markdown('<p class="main-title">Graph-Guided Reinforcement Learning for Medical Image Segmentation</p>', unsafe_allow_html=True)
 st.markdown('<p class="subtitle">A PPO-trained GNN agent that labels superpixels via graph-guided traversal · Val Dice 0.947 · Val IoU 0.901</p>', unsafe_allow_html=True)
 st.divider()
 
