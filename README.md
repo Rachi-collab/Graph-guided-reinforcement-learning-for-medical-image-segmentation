@@ -36,6 +36,12 @@ A hybrid **Graph Neural Network + Proximal Policy Optimisation (PPO)** framework
 
 Open `http://localhost:8501`. Use `runs/smoke/best.pt` for a synthetic demo (Dice 0.947) or `runs/polyp_v2/best.pt` for the real-data model.
 
+### Live Demo
+
+Try the [live Streamlit demo](https://grl-medical-segmentation.streamlit.app/). It is deployed
+from the `main` branch on Streamlit Community Cloud. See [DEPLOYMENT.md](DEPLOYMENT.md) for
+deployment details.
+
 ---
 
 ## Project Overview
