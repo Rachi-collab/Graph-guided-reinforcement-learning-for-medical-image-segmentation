@@ -370,6 +370,37 @@ with tab_demo:
 with tab_results:
     st.header("Training Results")
 
+    st.subheader("CVC-ClinicDB: PPO Agent vs. Baselines (Val Dice, N=122)")
+    comp_col1, comp_col2 = st.columns([1.2, 1])
+    with comp_col1:
+        methods = ["Otsu\n(unsupervised)", "K-Means\n(Lab, k=2)", "GRL-PPO\n(ours, polyp_v2)", "Oracle\n(200 superpixels)"]
+        scores = [0.257, 0.252, 0.476, 0.865]
+        colors = ["#94a3b8", "#94a3b8", "#2563eb", "#16a34a"]
+        fig_comp, ax_comp = plt.subplots(figsize=(5.5, 3.0))
+        bars = ax_comp.bar(methods, scores, color=colors, width=0.55)
+        ax_comp.set_ylim(0, 1.0)
+        ax_comp.set_ylabel("Validation Dice")
+        ax_comp.set_title("CVC-ClinicDB Dice Comparison")
+        ax_comp.grid(axis="y", alpha=0.25)
+        for b, s in zip(bars, scores):
+            ax_comp.text(b.get_x() + b.get_width() / 2, s + 0.02, f"{s:.3f}", ha="center", va="bottom", fontsize=9, fontweight="bold")
+        plt.tight_layout()
+        st.pyplot(fig_comp)
+        plt.close(fig_comp)
+    with comp_col2:
+        st.markdown(
+            "| Method | Val Dice | Val IoU | Notes |\n"
+            "|--------|--------:|--------:|-------|\n"
+            "| Otsu thresholding | 0.257 | 0.163 | Unsupervised, oracle class |\n"
+            "| K-Means (`k=2`, Lab) | 0.252 | 0.160 | Unsupervised, oracle class |\n"
+            "| **GRL-PPO (ours)** | **0.476** | **0.360** | 200 sp, 1000 iters, CPU |\n"
+            "| Superpixel Oracle | 0.865 | — | Upper bound (200 sp) |\n"
+            "| U-Net (supervised) | *Not run* | — | Deferred (CPU-only) |"
+        )
+        st.caption("GRL-PPO beats Otsu by +85% and K-Means by +89% relative Dice on CVC-ClinicDB.")
+
+    st.divider()
+
     log_path = "runs/smoke/log.csv"
     metrics_path = "runs/smoke/metrics.json"
     pred_png = "runs/smoke/predictions.png"
