@@ -38,8 +38,6 @@ def hd95(pred, gt):
     # for small images this is a reasonable approximation
     all_d = np.concatenate([d1, d2])
     return float(np.percentile(all_d, 95))
-
-# ------------------------------------------------------------------ load val set (same seed=0 split as training)
 IMG_DIR  = "dataset/images"
 MASK_DIR = "dataset/masks"
 SIZE     = 128    # same resize as training
